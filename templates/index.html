@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ziyo - Political AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <canvas id="aiCanvas"></canvas>
+    
+    <div class="glow-corner glow-corner-top-left"></div>
+    <div class="glow-corner glow-corner-top-right"></div>
+    <div class="glow-corner glow-corner-bottom-left"></div>
+    <div class="glow-corner glow-corner-bottom-right"></div>
+    
+    <div class="ai-particles" id="aiParticles"></div>
+    
+    <div class="container">
+        <div class="chat-sidebar">
+            <div class="sidebar-header">
+                <h3>📋 Chat History</h3>
+                <button class="sidebar-close" id="sidebarClose">×</button>
+            </div>
+            <div class="sidebar-content" id="chatHistoryList">
+                <p class="no-history">No chat history yet</p>
+            </div>
+            <button class="clear-history-btn" id="clearHistoryBtn">Clear History</button>
+        </div>
+
+        <button class="sidebar-toggle" id="sidebarToggle" title="Toggle Chat History">
+            <span class="history-icon">📋</span>
+        </button>
+
+        <div class="chat-wrapper">
+            <div class="header">
+                <div class="header-nav">
+                    <a href="/" class="nav-logo">← Back to Home</a>
+                    <div class="header-center">
+                        <h1>🤖 Ziyo - Political AI Assistant</h1>
+                        <p>Ask me about current political issues</p>
+                    </div>
+                    <div class="header-right"></div>
+                </div>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Online</span>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Hello! I'm your political news chatbot. Ask me any questions about current political issues and I'll provide you with balanced, informative responses.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <form id="chatForm">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="userInput" 
+                            placeholder="Ask about political issues..." 
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" class="send-btn">
+                            <span>Send</span>
+                            <span class="send-icon">➤</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="footer">
+                <p>Ziyo - Political AI Assistant</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
